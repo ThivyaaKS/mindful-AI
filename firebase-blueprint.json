@@ -1,0 +1,359 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Registered customer or staff member profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "membershipTier": { "type": "string", "enum": ["Silver", "Gold", "Signature"] },
+        "loyaltyPoints": { "type": "number" },
+        "referralCode": { "type": "string", "maxLength": 32 },
+        "defaultAddress": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "displayName", "email"]
+    },
+    "StaffRole": {
+      "title": "Staff Role Assignment",
+      "description": "Authoritative RBAC role record managed by Super Admin",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 180 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": {
+          "type": "string",
+          "enum": [
+            "super_admin",
+            "admin",
+            "ceo",
+            "studio_manager",
+            "photography_staff",
+            "event_manager",
+            "stall_manager",
+            "order_processing_staff"
+          ]
+        },
+        "assignedLocation": { "type": "string", "maxLength": 160 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["uid", "email", "name", "role", "active"]
+    },
+    "CatalogItem": {
+      "title": "Catalog Item Override",
+      "description": "Admin-managed product, album, or combo pricing and availability",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 80 },
+        "price": { "type": "number" },
+        "priceOnRequest": { "type": "boolean" },
+        "adminVerificationRequired": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "upgradePrice": { "type": "number" },
+        "description": { "type": "string", "maxLength": 800 }
+      },
+      "required": ["id", "name", "category", "active"]
+    },
+    "Order": {
+      "title": "Customer Order",
+      "description": "Printed memory product or customized album order",
+      "type": "object",
+      "properties": {
+        "orderRef": { "type": "string", "maxLength": 64 },
+        "pickupCode": { "type": "string", "maxLength": 32 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "customerEmail": { "type": "string", "maxLength": 180 },
+        "fulfillmentType": { "type": "string", "enum": ["home_delivery", "free_delivery", "studio_pickup", "stall_pickup", "kiosk_pickup"] },
+        "fulfillmentLocation": { "type": "string", "maxLength": 240 },
+        "pickupSlot": { "type": "string", "maxLength": 120 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Order Placed",
+            "Payment Confirmed",
+            "Order Accepted",
+            "Photo Processing",
+            "Editing and Designing",
+            "Printing in Progress",
+            "Quality Check",
+            "Ready for Pickup",
+            "Shipped",
+            "Out for Delivery",
+            "Delivered",
+            "Collected",
+            "Cancelled"
+          ]
+        },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid_test_mode", "paid_verified", "failed", "refunded"] },
+        "paymentRef": { "type": "string", "maxLength": 120 },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "total": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "itemsCount": { "type": "number" },
+        "itemsSummary": { "type": "string", "maxLength": 1500 },
+        "assignedStaffUid": { "type": "string", "maxLength": 128 },
+        "collectedByStaff": { "type": "string", "maxLength": 120 },
+        "collectedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["orderRef", "pickupCode", "customerUid", "customerName", "customerPhone", "fulfillmentType", "status", "paymentStatus", "total"]
+    },
+    "Booking": {
+      "title": "Event Booth Booking",
+      "description": "Event photography and instant photo booth booking",
+      "type": "object",
+      "properties": {
+        "bookingRef": { "type": "string", "maxLength": 64 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 180 },
+        "eventCategory": { "type": "string", "maxLength": 100 },
+        "packageTier": { "type": "string", "enum": ["Basic", "Standard", "Premium", "Custom"] },
+        "eventDate": { "type": "string", "maxLength": 40 },
+        "location": { "type": "string", "maxLength": 240 },
+        "expectedCrowd": { "type": "number" },
+        "stallDurationHours": { "type": "number" },
+        "photographerCount": { "type": "number" },
+        "instantPrinting": { "type": "boolean" },
+        "customizationNotes": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["Requested", "Approved", "Assigned", "Completed", "Rejected"] },
+        "assignedStaffUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["bookingRef", "customerUid", "name", "phone", "email", "eventCategory", "packageTier", "eventDate", "location", "status"]
+    },
+    "Stall": {
+      "title": "Physical Photography Stall",
+      "description": "Studio or pop-up campus/mall stall location",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 140 },
+        "venueType": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "area": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "hours": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "pickupAvailable": { "type": "boolean" },
+        "isSample": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "services": { "type": "string", "maxLength": 400 }
+      },
+      "required": ["name", "venueType", "city", "area", "address", "active"]
+    },
+    "PhotoDesign": {
+      "title": "Saved Photo Design",
+      "description": "Customer customized photo editor project",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "template": { "type": "string", "maxLength": 60 },
+        "frame": { "type": "string", "maxLength": 60 },
+        "filter": { "type": "string", "maxLength": 60 },
+        "caption": { "type": "string", "maxLength": 240 },
+        "previewDataUrl": { "type": "string", "maxLength": 450000 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerUid", "title", "template", "updatedAt"]
+    },
+    "AlbumDesign": {
+      "title": "Saved Album Design",
+      "description": "Customer customized multi-page album project",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "albumType": { "type": "string", "enum": ["A4", "A3 Premium", "Signature"] },
+        "photoCount": { "type": "number" },
+        "theme": { "type": "string", "maxLength": 80 },
+        "coverColor": { "type": "string", "maxLength": 40 },
+        "estimatedPrice": { "type": "number" },
+        "pagesSummary": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["Draft", "Submitted for Print"] },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerUid", "title", "albumType", "photoCount", "theme", "status"]
+    },
+    "EventGallery": {
+      "title": "Event QR Photo Gallery",
+      "description": "Privacy-controlled event photo gallery accessed via QR & passcode",
+      "type": "object",
+      "properties": {
+        "eventName": { "type": "string", "maxLength": 160 },
+        "eventCode": { "type": "string", "maxLength": 32 },
+        "eventDate": { "type": "string", "maxLength": 40 },
+        "venue": { "type": "string", "maxLength": 180 },
+        "isPrivate": { "type": "boolean" },
+        "passcode": { "type": "string", "maxLength": 32 },
+        "downloadAllowed": { "type": "boolean" },
+        "expiresAt": { "type": "string", "maxLength": 64 },
+        "photoCount": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["eventName", "eventCode", "isPrivate", "active"]
+    },
+    "Coupon": {
+      "title": "Discount Coupon",
+      "description": "Promotional coupon rule managed by admin",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 40 },
+        "discountPercent": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "description": { "type": "string", "maxLength": 200 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["code", "discountPercent", "minOrder", "active"]
+    },
+    "Campaign": {
+      "title": "Marketing Campaign",
+      "description": "Campus Memory Week or seasonal promotional campaign",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "published": { "type": "boolean" },
+        "verificationStatus": { "type": "string", "enum": ["Verified", "Admin Verification Required"] },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "highlight": { "type": "string", "maxLength": 300 }
+      },
+      "required": ["title", "published", "verificationStatus"]
+    },
+    "ContactMessage": {
+      "title": "Contact or Institutional Inquiry",
+      "description": "Customer message or institutional partnership inquiry",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["contact", "institutional", "newsletter", "deletion_request"] },
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "organization": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["type", "email", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "User Notification",
+      "description": "In-app order or booking notification",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 400 },
+        "channel": { "type": "string", "enum": ["in_app", "email", "whatsapp_opt_in"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerUid", "title", "body", "read", "createdAt"]
+    },
+    "SlideshowProject": {
+      "title": "Category Slideshow Project",
+      "description": "Customer customized category-wise photo slideshow movie project",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "categoryId": {
+          "type": "string",
+          "enum": ["wedding", "friends", "family", "birthday", "teachers", "campus", "events", "travel", "anniversary", "custom"]
+        },
+        "templateId": { "type": "string", "maxLength": 60 },
+        "aspectRatio": { "type": "string", "enum": ["16:9", "9:16", "1:1"] },
+        "namesHeadline": { "type": "string", "maxLength": 140 },
+        "dateLabel": { "type": "string", "maxLength": 80 },
+        "outroMessage": { "type": "string", "maxLength": 240 },
+        "transitionStyle": { "type": "string", "maxLength": 60 },
+        "introAnimation": { "type": "string", "maxLength": 60 },
+        "outroAnimation": { "type": "string", "maxLength": 60 },
+        "motionEffect": { "type": "string", "maxLength": 60 },
+        "frameStyle": { "type": "string", "maxLength": 60 },
+        "themeEffect": { "type": "string", "maxLength": 60 },
+        "textStyle": { "type": "string", "maxLength": 60 },
+        "musicTrackId": { "type": "string", "maxLength": 60 },
+        "musicVolume": { "type": "number" },
+        "watermarkEnabled": { "type": "boolean" },
+        "watermarkPosition": { "type": "string", "enum": ["top-left", "top-right", "bottom-left", "bottom-right"] },
+        "watermarkText": { "type": "string", "maxLength": 80 },
+        "slides": { "type": "array" },
+        "coverThumbnail": { "type": "string", "maxLength": 180000 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerUid", "title", "categoryId", "templateId", "aspectRatio", "transitionStyle", "frameStyle", "musicTrackId", "slides", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated per authenticated UID"
+    },
+    "/staffRoles/{userId}": {
+      "schema": { "$ref": "#/entities/StaffRole" },
+      "description": "RBAC role assignments controlled by Super Admin"
+    },
+    "/catalogItems/{itemId}": {
+      "schema": { "$ref": "#/entities/CatalogItem" },
+      "description": "Admin-managed product/album/combo price and status overrides"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer memory product orders and fulfillment status"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Event photo booth bookings"
+    },
+    "/stalls/{stallId}": {
+      "schema": { "$ref": "#/entities/Stall" },
+      "description": "Physical photography studio and campus stall locations"
+    },
+    "/photoDesigns/{designId}": {
+      "schema": { "$ref": "#/entities/PhotoDesign" },
+      "description": "Saved custom photo studio designs"
+    },
+    "/albumDesigns/{designId}": {
+      "schema": { "$ref": "#/entities/AlbumDesign" },
+      "description": "Saved custom album builder drafts and print submissions"
+    },
+    "/eventGalleries/{galleryId}": {
+      "schema": { "$ref": "#/entities/EventGallery" },
+      "description": "QR event photo gallery metadata and privacy controls"
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Active discount coupons"
+    },
+    "/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Promotional campaigns and Campus Memory Week blocks"
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact forms, institutional inquiries, and newsletter signups"
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User-scoped notifications"
+    },
+    "/slideshowProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/SlideshowProject" },
+      "description": "Saved category-wise customer slideshow projects"
+    }
+  }
+}

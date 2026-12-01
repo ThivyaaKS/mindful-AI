@@ -1,0 +1,343 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    function isVerified() { return isSignedIn() && request.auth.token.email_verified == true; }
+    function isSuperAdminToken() {
+      return isVerified() && request.auth.token.email in ['ksthivyaa@gmail.com', 'ceo.mfai@gmail.com'];
+    }
+    function isAdmin() {
+      return isSuperAdminToken() || (
+        isVerified() && request.auth.token.email == 'pavithranj.mfai@gmail.com'
+      ) || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/staffRoles/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/staffRoles/$(request.auth.uid)).data.active == true &&
+        get(/databases/$(database)/documents/staffRoles/$(request.auth.uid)).data.role in ['super_admin', 'admin', 'ceo']
+      );
+    }
+    function isStaff() {
+      return isAdmin() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/staffRoles/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/staffRoles/$(request.auth.uid)).data.active == true
+      );
+    }
+
+    // 3. Entity Validators
+    function isValidUserProfile(d) {
+      return d.keys().hasAll(['uid', 'displayName', 'email'])
+        && d.keys().hasOnly(['uid', 'displayName', 'email', 'phone', 'membershipTier', 'loyaltyPoints', 'referralCode', 'defaultAddress', 'createdAt', 'updatedAt'])
+        && d.uid is string && d.uid == request.auth.uid && d.uid.size() <= 128
+        && d.displayName is string && d.displayName.size() >= 1 && d.displayName.size() <= 120
+        && d.email is string && d.email.size() <= 180
+        && (!('phone' in d) || (d.phone is string && d.phone.size() <= 30))
+        && (!('membershipTier' in d) || d.membershipTier in ['Silver', 'Gold', 'Signature'])
+        && (!('loyaltyPoints' in d) || (d.loyaltyPoints is number && d.loyaltyPoints >= 0))
+        && (!('referralCode' in d) || (d.referralCode is string && d.referralCode.size() <= 32))
+        && (!('defaultAddress' in d) || (d.defaultAddress is string && d.defaultAddress.size() <= 400));
+    }
+
+    function isValidStaffRole(d) {
+      return d.keys().hasAll(['uid', 'email', 'name', 'role', 'active'])
+        && d.keys().hasOnly(['uid', 'email', 'name', 'role', 'assignedLocation', 'active'])
+        && d.uid is string && d.uid.size() <= 128
+        && d.email is string && d.email.size() <= 180
+        && d.name is string && d.name.size() <= 120
+        && d.role in ['super_admin', 'admin', 'ceo', 'studio_manager', 'photography_staff', 'event_manager', 'stall_manager', 'order_processing_staff']
+        && d.active is bool
+        && (!('assignedLocation' in d) || (d.assignedLocation is string && d.assignedLocation.size() <= 160));
+    }
+
+    function isValidCatalogItem(d) {
+      return d.keys().hasAll(['id', 'name', 'category', 'active'])
+        && d.keys().hasOnly(['id', 'name', 'category', 'price', 'priceOnRequest', 'adminVerificationRequired', 'active', 'upgradePrice', 'description'])
+        && d.id is string && d.id.size() <= 128
+        && d.name is string && d.name.size() <= 160
+        && d.category is string && d.category.size() <= 80
+        && d.active is bool
+        && (!('price' in d) || (d.price is number && d.price >= 0))
+        && (!('upgradePrice' in d) || (d.upgradePrice is number && d.upgradePrice >= 0))
+        && (!('description' in d) || (d.description is string && d.description.size() <= 800));
+    }
+
+    function isValidOrder(d) {
+      return d.keys().hasAll(['orderRef', 'pickupCode', 'customerUid', 'customerName', 'customerPhone', 'fulfillmentType', 'status', 'paymentStatus', 'total'])
+        && d.keys().hasOnly([
+          'orderRef', 'pickupCode', 'customerUid', 'customerName', 'customerPhone', 'customerEmail',
+          'fulfillmentType', 'fulfillmentLocation', 'pickupSlot', 'status', 'paymentStatus', 'paymentRef',
+          'subtotal', 'discount', 'deliveryFee', 'total', 'couponCode', 'itemsCount', 'itemsSummary',
+          'assignedStaffUid', 'collectedByStaff', 'collectedAt', 'createdAt'
+        ])
+        && d.orderRef is string && d.orderRef.size() >= 4 && d.orderRef.size() <= 64
+        && d.pickupCode is string && d.pickupCode.size() >= 4 && d.pickupCode.size() <= 32
+        && d.customerUid is string && d.customerUid.size() <= 128
+        && d.customerName is string && d.customerName.size() >= 1 && d.customerName.size() <= 120
+        && d.customerPhone is string && d.customerPhone.size() >= 6 && d.customerPhone.size() <= 30
+        && d.fulfillmentType in ['home_delivery', 'free_delivery', 'studio_pickup', 'stall_pickup', 'kiosk_pickup']
+        && d.status in [
+          'Order Placed', 'Payment Confirmed', 'Order Accepted', 'Photo Processing',
+          'Editing and Designing', 'Printing in Progress', 'Quality Check',
+          'Ready for Pickup', 'Shipped', 'Out for Delivery', 'Delivered', 'Collected', 'Cancelled'
+        ]
+        && d.paymentStatus in ['pending', 'paid_test_mode', 'paid_verified', 'failed', 'refunded']
+        && d.total is number && d.total >= 0
+        && (!('itemsSummary' in d) || (d.itemsSummary is string && d.itemsSummary.size() <= 1500));
+    }
+
+    function isValidBooking(d) {
+      return d.keys().hasAll(['bookingRef', 'customerUid', 'name', 'phone', 'email', 'eventCategory', 'packageTier', 'eventDate', 'location', 'status'])
+        && d.keys().hasOnly([
+          'bookingRef', 'customerUid', 'name', 'phone', 'email', 'eventCategory', 'packageTier',
+          'eventDate', 'location', 'expectedCrowd', 'stallDurationHours', 'photographerCount',
+          'instantPrinting', 'customizationNotes', 'status', 'assignedStaffUid', 'createdAt'
+        ])
+        && d.bookingRef is string && d.bookingRef.size() <= 64
+        && d.customerUid is string && d.customerUid.size() <= 128
+        && d.name is string && d.name.size() <= 120
+        && d.phone is string && d.phone.size() <= 30
+        && d.email is string && d.email.size() <= 180
+        && d.eventCategory is string && d.eventCategory.size() <= 100
+        && d.packageTier in ['Basic', 'Standard', 'Premium', 'Custom']
+        && d.eventDate is string && d.eventDate.size() <= 40
+        && d.location is string && d.location.size() <= 240
+        && d.status in ['Requested', 'Approved', 'Assigned', 'Completed', 'Rejected'];
+    }
+
+    function isValidStall(d) {
+      return d.keys().hasAll(['name', 'venueType', 'city', 'area', 'address', 'active'])
+        && d.keys().hasOnly(['name', 'venueType', 'city', 'area', 'address', 'hours', 'phone', 'pickupAvailable', 'isSample', 'active', 'services'])
+        && d.name is string && d.name.size() <= 140
+        && d.venueType is string && d.venueType.size() <= 80
+        && d.city is string && d.city.size() <= 80
+        && d.area is string && d.area.size() <= 120
+        && d.address is string && d.address.size() <= 300
+        && d.active is bool;
+    }
+
+    function isValidPhotoDesign(d) {
+      return d.keys().hasAll(['ownerUid', 'title', 'template', 'updatedAt'])
+        && d.keys().hasOnly(['ownerUid', 'title', 'template', 'frame', 'filter', 'caption', 'previewDataUrl', 'updatedAt'])
+        && d.ownerUid is string && d.ownerUid == request.auth.uid && d.ownerUid.size() <= 128
+        && d.title is string && d.title.size() <= 120
+        && d.template is string && d.template.size() <= 60
+        && (!('previewDataUrl' in d) || (d.previewDataUrl is string && d.previewDataUrl.size() <= 450000));
+    }
+
+    function isValidAlbumDesign(d) {
+      return d.keys().hasAll(['ownerUid', 'title', 'albumType', 'photoCount', 'theme', 'status'])
+        && d.keys().hasOnly(['ownerUid', 'title', 'albumType', 'photoCount', 'theme', 'coverColor', 'estimatedPrice', 'pagesSummary', 'status', 'updatedAt'])
+        && d.ownerUid is string && d.ownerUid == request.auth.uid && d.ownerUid.size() <= 128
+        && d.title is string && d.title.size() <= 120
+        && d.albumType in ['A4', 'A3 Premium', 'Signature']
+        && d.photoCount is number && d.photoCount >= 1
+        && d.theme is string && d.theme.size() <= 80
+        && d.status in ['Draft', 'Submitted for Print']
+        && (!('pagesSummary' in d) || (d.pagesSummary is string && d.pagesSummary.size() <= 2000));
+    }
+
+    function isValidEventGallery(d) {
+      return d.keys().hasAll(['eventName', 'eventCode', 'isPrivate', 'active'])
+        && d.keys().hasOnly(['eventName', 'eventCode', 'eventDate', 'venue', 'isPrivate', 'passcode', 'downloadAllowed', 'expiresAt', 'photoCount', 'active'])
+        && d.eventName is string && d.eventName.size() <= 160
+        && d.eventCode is string && d.eventCode.size() <= 32
+        && d.isPrivate is bool
+        && d.active is bool;
+    }
+
+    function isValidCoupon(d) {
+      return d.keys().hasAll(['code', 'discountPercent', 'minOrder', 'active'])
+        && d.keys().hasOnly(['code', 'discountPercent', 'minOrder', 'description', 'active'])
+        && d.code is string && d.code.size() <= 40
+        && d.discountPercent is number && d.discountPercent >= 0 && d.discountPercent <= 90
+        && d.minOrder is number && d.minOrder >= 0
+        && d.active is bool;
+    }
+
+    function isValidCampaign(d) {
+      return d.keys().hasAll(['title', 'published', 'verificationStatus'])
+        && d.keys().hasOnly(['title', 'tagline', 'published', 'verificationStatus', 'startDate', 'endDate', 'highlight'])
+        && d.title is string && d.title.size() <= 160
+        && d.published is bool
+        && d.verificationStatus in ['Verified', 'Admin Verification Required'];
+    }
+
+    function isValidContactMessage(d) {
+      return d.keys().hasAll(['type', 'email', 'createdAt'])
+        && d.keys().hasOnly(['type', 'name', 'email', 'phone', 'organization', 'message', 'createdAt'])
+        && d.type in ['contact', 'institutional', 'newsletter', 'deletion_request']
+        && d.email is string && d.email.size() >= 3 && d.email.size() <= 180
+        && d.createdAt is string && d.createdAt.size() <= 64
+        && (!('message' in d) || (d.message is string && d.message.size() <= 1500));
+    }
+
+    function isValidNotification(d) {
+      return d.keys().hasAll(['ownerUid', 'title', 'body', 'read', 'createdAt'])
+        && d.keys().hasOnly(['ownerUid', 'title', 'body', 'channel', 'read', 'createdAt'])
+        && d.ownerUid is string && d.ownerUid.size() <= 128
+        && d.title is string && d.title.size() <= 140
+        && d.body is string && d.body.size() <= 400
+        && d.read is bool
+        && d.createdAt is string && d.createdAt.size() <= 64;
+    }
+
+    function isValidSlideshowProject(d) {
+      return d.keys().hasAll([
+          'ownerUid', 'title', 'categoryId', 'templateId', 'aspectRatio',
+          'transitionStyle', 'frameStyle', 'musicTrackId', 'slides', 'updatedAt'
+        ])
+        && d.keys().hasOnly([
+          'ownerUid', 'title', 'categoryId', 'templateId', 'aspectRatio',
+          'namesHeadline', 'dateLabel', 'outroMessage', 'transitionStyle',
+          'introAnimation', 'outroAnimation', 'motionEffect', 'frameStyle',
+          'themeEffect', 'textStyle', 'musicTrackId', 'musicVolume',
+          'watermarkEnabled', 'watermarkPosition', 'watermarkText',
+          'slides', 'coverThumbnail', 'createdAt', 'updatedAt'
+        ])
+        && d.ownerUid is string && d.ownerUid == request.auth.uid && d.ownerUid.size() <= 128
+        && d.title is string && d.title.size() >= 1 && d.title.size() <= 120
+        && d.categoryId in ['wedding', 'friends', 'family', 'birthday', 'teachers', 'campus', 'events', 'travel', 'anniversary', 'custom']
+        && d.templateId is string && d.templateId.size() <= 60
+        && d.aspectRatio in ['16:9', '9:16', '1:1']
+        && d.transitionStyle is string && d.transitionStyle.size() <= 60
+        && d.frameStyle is string && d.frameStyle.size() <= 60
+        && d.musicTrackId is string && d.musicTrackId.size() <= 60
+        && d.slides is list && d.slides.size() >= 1 && d.slides.size() <= 24 && d.slides[0] is map
+        && d.updatedAt is string && d.updatedAt.size() <= 64
+        && (!('namesHeadline' in d) || (d.namesHeadline is string && d.namesHeadline.size() <= 140))
+        && (!('dateLabel' in d) || (d.dateLabel is string && d.dateLabel.size() <= 80))
+        && (!('outroMessage' in d) || (d.outroMessage is string && d.outroMessage.size() <= 240))
+        && (!('introAnimation' in d) || (d.introAnimation is string && d.introAnimation.size() <= 60))
+        && (!('outroAnimation' in d) || (d.outroAnimation is string && d.outroAnimation.size() <= 60))
+        && (!('motionEffect' in d) || (d.motionEffect is string && d.motionEffect.size() <= 60))
+        && (!('themeEffect' in d) || (d.themeEffect is string && d.themeEffect.size() <= 60))
+        && (!('textStyle' in d) || (d.textStyle is string && d.textStyle.size() <= 60))
+        && (!('musicVolume' in d) || (d.musicVolume is number && d.musicVolume >= 0 && d.musicVolume <= 1))
+        && (!('watermarkEnabled' in d) || (d.watermarkEnabled is bool))
+        && (!('watermarkPosition' in d) || (d.watermarkPosition in ['top-left', 'top-right', 'bottom-left', 'bottom-right']))
+        && (!('watermarkText' in d) || (d.watermarkText is string && d.watermarkText.size() <= 80))
+        && (!('coverThumbnail' in d) || (d.coverThumbnail is string && d.coverThumbnail.size() <= 180000))
+        && (!('createdAt' in d) || (d.createdAt is string && d.createdAt.size() <= 64));
+    }
+
+    // 4. Collection Rules
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isVerified() && request.auth.uid == userId && isValidUserProfile(incoming());
+      allow update: if isValidId(userId) && isVerified() && request.auth.uid == userId && isValidUserProfile(incoming()) && incoming().uid == existing().uid;
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    match /staffRoles/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(userId) && isAdmin() && isValidStaffRole(incoming());
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    match /catalogItems/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create, update: if isValidId(itemId) && isAdmin() && isValidCatalogItem(incoming());
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isSignedIn() && (existing().customerUid == request.auth.uid || isStaff());
+      allow list: if isSignedIn() && (resource.data.customerUid == request.auth.uid || resource.data.assignedStaffUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(orderId) && isVerified() && isValidOrder(incoming()) && incoming().customerUid == request.auth.uid;
+      allow update: if isValidId(orderId) && isVerified() && isValidOrder(incoming()) && (
+        isStaff() ||
+        (existing().customerUid == request.auth.uid && existing().status == 'Order Placed' && incoming().diff(existing()).affectedKeys().hasOnly(['status']) && incoming().status == 'Cancelled')
+      );
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    match /bookings/{bookingId} {
+      allow get: if isValidId(bookingId) && isSignedIn() && (existing().customerUid == request.auth.uid || isStaff());
+      allow list: if isSignedIn() && (resource.data.customerUid == request.auth.uid || resource.data.assignedStaffUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(bookingId) && isVerified() && isValidBooking(incoming()) && incoming().customerUid == request.auth.uid;
+      allow update: if isValidId(bookingId) && isStaff() && isValidBooking(incoming());
+      allow delete: if isValidId(bookingId) && isAdmin();
+    }
+
+    match /stalls/{stallId} {
+      allow get: if isValidId(stallId);
+      allow list: if true;
+      allow create, update: if isValidId(stallId) && isStaff() && isValidStall(incoming());
+      allow delete: if isValidId(stallId) && isAdmin();
+    }
+
+    match /photoDesigns/{designId} {
+      allow get: if isValidId(designId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isStaff());
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(designId) && isVerified() && isValidPhotoDesign(incoming());
+      allow update: if isValidId(designId) && isVerified() && existing().ownerUid == request.auth.uid && isValidPhotoDesign(incoming()) && incoming().ownerUid == existing().ownerUid;
+      allow delete: if isValidId(designId) && isVerified() && (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+
+    match /albumDesigns/{designId} {
+      allow get: if isValidId(designId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isStaff());
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(designId) && isVerified() && isValidAlbumDesign(incoming());
+      allow update: if isValidId(designId) && isVerified() && existing().ownerUid == request.auth.uid && isValidAlbumDesign(incoming()) && incoming().ownerUid == existing().ownerUid;
+      allow delete: if isValidId(designId) && isVerified() && (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+
+    match /eventGalleries/{galleryId} {
+      allow get: if isValidId(galleryId) && (existing().isPrivate == false || isStaff());
+      allow list: if resource.data.isPrivate == false || isAdmin();
+      allow create, update: if isValidId(galleryId) && isStaff() && isValidEventGallery(incoming());
+      allow delete: if isValidId(galleryId) && isAdmin();
+    }
+
+    match /coupons/{couponId} {
+      allow get: if isValidId(couponId);
+      allow list: if resource.data.active == true || isAdmin();
+      allow create, update: if isValidId(couponId) && isAdmin() && isValidCoupon(incoming());
+      allow delete: if isValidId(couponId) && isAdmin();
+    }
+
+    match /campaigns/{campaignId} {
+      allow get: if isValidId(campaignId);
+      allow list: if resource.data.published == true || isAdmin();
+      allow create, update: if isValidId(campaignId) && isAdmin() && isValidCampaign(incoming());
+      allow delete: if isValidId(campaignId) && isAdmin();
+    }
+
+    match /contactMessages/{messageId} {
+      allow get: if isValidId(messageId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(messageId) && isValidContactMessage(incoming());
+      allow delete: if isValidId(messageId) && isAdmin();
+    }
+
+    match /notifications/{notifId} {
+      allow get: if isValidId(notifId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isStaff());
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(notifId) && isVerified() && isValidNotification(incoming()) && (incoming().ownerUid == request.auth.uid || isStaff());
+      allow update: if isValidId(notifId) && isVerified() && existing().ownerUid == request.auth.uid && isValidNotification(incoming()) && incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+      allow delete: if isValidId(notifId) && isVerified() && (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+
+    match /slideshowProjects/{projectId} {
+      allow get: if isValidId(projectId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isStaff());
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(projectId) && isVerified() && isValidSlideshowProject(incoming());
+      allow update: if isValidId(projectId) && isVerified() && existing().ownerUid == request.auth.uid && isValidSlideshowProject(incoming()) && incoming().ownerUid == existing().ownerUid;
+      allow delete: if isValidId(projectId) && isVerified() && (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+  }
+}

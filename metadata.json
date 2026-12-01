@@ -1,0 +1,6 @@
+{
+  "name": "MINDFUL MEMORIES",
+  "description": "Creating Smiles, Preserving Relationships. Luxury photography studio, custom album designer, campus campaign, event photo booths, and personalized memory storefront.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

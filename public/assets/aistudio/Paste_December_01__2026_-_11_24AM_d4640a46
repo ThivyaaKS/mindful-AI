@@ -1,0 +1,1355 @@
+# MASTER PROMPT – MINDFUL MEMORIES
+## Complete AI-Powered Photography, Memory Products, Campus Campaign & E-Commerce Business Platform
+
+**ROLE**
+
+Act as a senior full-stack developer, software architect, UI/UX designer, AI engineer, database architect, e-commerce specialist and digital business strategist.
+
+Build a complete, professional, production-oriented, fully responsive website named **MINDFUL MEMORIES** using Google AI Studio Build Mode.
+
+This is a complete business application, NOT just a landing page, static website or frontend demo.
+
+The website must combine all the features of the supplied photography business concept, Campus Memory Week poster, photo studio pricing catalogue and online photography platform into one unified system.
+
+---
+
+# 1. BRAND IDENTITY
+
+**Brand Name:** MINDFUL MEMORIES
+
+**Primary Tagline:** Creating Smiles, Preserving Relationships.
+
+**Secondary Tagline:** Every Picture Has a Story. Let's Make It Last Forever.
+
+IMPORTANT:
+- Do not use the old brand name Enth Minds Photography anywhere.
+- Use MINDFUL MEMORIES consistently throughout the application.
+- Create a premium camera logo with a heart-shaped memory symbol.
+- Use the uploaded Campus Memory Week poster as the visual reference.
+- Use the uploaded 11-page Photo Studio Pricing Catalogue as the business and pricing reference.
+
+**Brand colours:**
+- Dark forest green.
+- Premium gold.
+- Cream and ivory.
+- White.
+- Subtle charcoal.
+
+Use elegant serif headings, modern body typography, premium photography, sophisticated layouts, smooth animations and luxury-style product cards.
+
+Make the website beautiful on mobile, tablet, laptop and desktop.
+
+# 2. MAIN NAVIGATION
+
+Create the following navigation:
+
+HOME | OUR STORY | PHOTO STUDIO | SHOP | ALBUMS | COLLECTIONS | CAMPUS CAMPAIGN | EVENTS | FIND OUR STALLS | CONTACT
+
+Additional navigation icons:
+- Search.
+- Customer login.
+- Wishlist.
+- Shopping cart.
+- Notifications.
+
+Include a responsive mobile navigation menu.
+
+# 3. HOMEPAGE
+
+Hero heading:
+
+"CREATE SMILES. PRESERVE RELATIONSHIPS."
+
+Supporting text:
+
+"Celebrate your beautiful relationships with personalized photographs, premium albums, customized gifts and unforgettable memories."
+
+Hero buttons:
+- Explore Collections.
+- Customize Your Photo.
+- Shop Now.
+- Book an Event Booth.
+
+Homepage sections:
+
+1. Campus Memory Week.
+2. Premium Memory Products.
+3. Relationship Collections.
+4. Premium Album Collections.
+5. Online Photo Studio.
+6. Best-Selling Products.
+7. Campus Photography Campaign.
+8. Event Photography Booths.
+9. Find Our Photography Stalls.
+10. How It Works.
+11. Customer Testimonials.
+12. Promotional Offers.
+13. Instagram-Style Gallery.
+14. Newsletter.
+15. Footer.
+
+Add a professional footer with contact information, social media, policies, FAQs and business details.
+
+# 4. CAMPUS MEMORY WEEK 2026
+
+Create a dedicated landing page inspired by the uploaded promotional poster.
+
+Campaign title:
+
+CAMPUS MEMORY WEEK 2026
+
+Campaign tagline:
+
+"A Week to Celebrate Relationships Through Memories."
+
+Supporting message:
+
+"Make Your Loved Ones Feel Special."
+
+Create a beautiful campaign banner containing:
+- College students taking photographs.
+- Friends and classmates.
+- Teachers and mentors.
+- Family portraits.
+- Photo albums.
+- Photo frames.
+- Wall calendars.
+- Polaroid photographs.
+
+Four campaign pillars:
+
+1. CREATE SMILES.
+2. PRESERVE MEMORIES.
+3. STRENGTHEN RELATIONSHIPS.
+4. BUILD CAMPUS CONNECTIONS.
+
+Create the following relationship collections:
+
+1. The Family Collection.
+2. Dad's Little Princess.
+3. Mom's Little Prince.
+4. My Teacher / Mentor.
+5. Friends Forever.
+6. Gang of 3, 5, 6, 7.
+7. Campus Memories.
+8. Travel & Tour Memories.
+9. Legacy Collection – Faculty / Department.
+
+Each collection must have:
+- Its own attractive banner.
+- Description.
+- Product cards.
+- Pricing.
+- Included products.
+- Customization options.
+- Upload photographs.
+- Add to cart.
+- Order now.
+
+# 5. PREMIUM MEMORY PRODUCTS
+
+Create a fully functional online store with the following product categories.
+
+**A. Wall Calendars**
+- 3-Page Wall Calendar.
+- 6-Page Wall Calendar.
+- Customized Photo Calendar.
+
+**B. Photo Frames**
+- 12 × 8 Frame.
+- 12 × 18 Frame.
+- Customized Photo Frames.
+- Premium Decorative Frames.
+
+**C. Photo Books and Albums**
+- A4 Photo Albums.
+- A3 Premium Albums.
+- Signature Albums.
+- Hardcover Albums.
+- Journey Books.
+- Suitcase-Type Albums.
+- Signature Pad with Bag Album.
+
+**D. Instant Photography**
+- Polaroid Prints.
+- Instant Photo Prints.
+- Photo Strips.
+- Custom Polaroid Packs.
+
+**E. Personalized Gifts**
+- Photo Magnets.
+- Photo Keychains.
+- Memory Cards.
+- Customized Greeting Cards.
+- Scrapbooks.
+- Birthday Gifts.
+- Wedding Gifts.
+- Anniversary Gifts.
+- Personalized Memory Boxes.
+- Customized Calendars.
+
+Every product must contain:
+- Product images.
+- Product name.
+- Detailed description.
+- Price in INR.
+- Product sizes.
+- Available variations.
+- Customization options.
+- Quantity selector.
+- Photo upload.
+- Live preview where applicable.
+- Add to Cart.
+- Buy Now.
+- Wishlist.
+- Customer reviews.
+- Related products.
+
+All product prices must be manageable through the admin dashboard.
+
+# 6. COMPLETE PHOTO STUDIO PRICING CATALOGUE
+
+IMPORTANT: This section must preserve every supplied catalogue price. Do not change, round, replace or silently calculate a different selling price.
+
+**Album pricing**
+
+| Photo Count | A4 | A3 Premium | Signature |
+|---|---:|---:|---:|
+| 80 Photos | ₹2,199 | ₹2,799 | ₹3,299 |
+| 100 Photos | ₹2,399 | ₹2,999 | ₹3,499 |
+| 150 Photos | ₹2,999 | ₹3,699 | ₹4,099 |
+| 200 Photos | ₹3,799 | ₹4,399 | ₹4,799 |
+
+Album add-ons:
+- 6-Page Calendar.
+- Mixing Sheets.
+- Suitcase-Type Album.
+
+**Photo Frames**
+- 12 × 8 Frame – ₹399.
+- 12 × 18 Frame – ₹599.
+
+**Wall Calendars**
+- 3-Page Calendar – ₹349.
+- 6-Page Calendar – ₹649.
+
+**Polaroids**
+- 10 Polaroid Photos – ₹99.
+
+Create a separate pricing page with category filters, album comparison, product sizes and customization.
+
+**Additional catalogue requirement:**
+
+Read all pages of the uploaded 11-page pricing PDF. Extract every:
+- Album category.
+- Album size.
+- Photo count.
+- Price.
+- Frame type.
+- Calendar type.
+- Polaroid package.
+- Product variation.
+- Combo.
+- Add-on.
+- Package description.
+- Special offer.
+- Pricing condition.
+
+Include every additional catalogue item in the website.
+
+If any price or text is unclear, mark it as "Admin Verification Required". Never invent missing prices or silently replace supplied prices.
+
+# 7. COMPLETE RELATIONSHIP COMBO COLLECTIONS
+
+Create individual collection pages and preserve all the following names, prices and included products.
+
+**A. FAMILY COLLECTION**
+
+Family Mini – ₹799:
+- One 12 × 8 framed family portrait.
+- One 3-page wall calendar.
+- Five Polaroid photos.
+
+Family Memories:
+- One 12 × 18 framed family portrait.
+- One 100-photo A4 album.
+- One 6-page wall calendar.
+- Ten Polaroid photos.
+- One Journey Book – price on request.
+
+Product subtotal before Journey Book: ₹3,747.
+
+**B. DAD'S LITTLE PRINCESS**
+
+Budget Combo – Daddy's Love – ₹449:
+- One 12 × 8 framed father-daughter portrait.
+- Five Polaroid photos.
+
+Premium Combo – Dad's Little Princess:
+- One 12 × 18 hero photo frame.
+- Six Polaroid photos.
+- One 80-photo A4 album.
+- One Journey Book – price on request.
+
+Product subtotal before Journey Book: ₹2,858.
+
+**C. MOM'S LITTLE PRINCE**
+
+Budget Combo – Mom's Little Champ – ₹449:
+- One 12 × 8 framed mother-son portrait.
+- Five Polaroid photos.
+
+Premium Combo – Mom's Little Prince:
+- One 12 × 18 hero photo frame.
+- Six Polaroid photos.
+- One 80-photo A4 album.
+- One Journey Book – price on request.
+
+Product subtotal before Journey Book: ₹2,858.
+
+**D. MEMORY STARTER**
+
+Combo 1 – ₹699:
+- 12 × 8 Frame.
+- 3-Page Calendar.
+
+Combo 2 – ₹799:
+- 12 × 8 Frame.
+- 3-Page Calendar.
+- 10 Polaroid Photos.
+
+**E. FRIENDS FOREVER**
+
+Combo 1 – ₹699:
+- 12 × 8 Frame.
+- 3-Page Calendar.
+
+Combo 2 – ₹1,399:
+- 12 × 18 Frame.
+- 6-Page Calendar.
+- 20 Polaroid Photos.
+
+**F. TEACHER'S MEMORIES**
+
+Tagline: "A Little Appreciation. A Lifetime of Memories."
+
+Combo 1 – ₹849:
+- 12 × 8 Frame.
+- 3-Page Calendar.
+- 15 Polaroid Photos.
+
+Combo 2 – ₹1,199:
+- 12 × 18 Frame.
+- 6-Page Calendar.
+
+Combo 3:
+- 80-Photo Album.
+- 12 × 8 Frame.
+- 3-Page Calendar.
+- Premium Album upgrade for an additional ₹600.
+
+**G. TIMELESS MEMORIES**
+
+Combo 1 – ₹3,299:
+- 100-Photo Album.
+- 12 × 8 Frame.
+- 6-Page Calendar.
+- Premium upgrade for an additional ₹600.
+
+Combo 2 – ₹3,199:
+- 100-Photo Album.
+- 12 × 18 Frame.
+- 3-Page Calendar.
+- Premium upgrade for an additional ₹600.
+
+**H. DEPARTMENT CHRONICLES**
+
+Combo 1 – ₹2,699:
+- 12 × 18 Frame.
+- 80-Photo Album.
+- Premium upgrade for ₹600 extra.
+
+Combo 2 – ₹3,299:
+- 150-Photo Album.
+- 12 × 8 Frame.
+- Premium upgrade for ₹700 extra.
+
+Combo 3 – ₹2,999:
+- 100-Photo Album.
+- 6-Page Calendar.
+- Premium upgrade for ₹600 extra.
+
+Combo 4 – ₹2,799:
+- 6-Page Calendar.
+- 80-Photo Album.
+- Premium upgrade for ₹600 extra.
+
+**I. SIGNATURE COLLECTION**
+
+Combo 1 – ₹3,349:
+- 80-Photo A3 Premium Album.
+- 6-Page Calendar.
+- Signature Album upgrade for ₹500 extra.
+
+Combo 2 – ₹3,599:
+- 80-Photo Signature Pad with Bag Album.
+- 12 × 8 Frame.
+
+Combo 3 – ₹3,499:
+- 100-Photo A3 Premium Album.
+- 12 × 18 Frame.
+- Signature Album upgrade for ₹500 extra.
+
+Combo 4 – ₹4,399:
+- 150-Photo Signature Pad with Bag Album.
+- 12 × 8 Frame.
+
+Combo 5 – ₹4,999:
+- 200-Photo A3 Premium Album.
+- 6-Page Calendar.
+- Signature Album upgrade for ₹400 extra.
+
+Combo 6 – ₹5,299:
+- 200-Photo Signature Pad with Bag Album.
+- 12 × 18 Frame.
+
+**J. MY GANG COLLECTION**
+
+Tagline: "Good Times. Crazy Friends. Unforgettable Memories."
+
+Combo 1 – ₹749:
+- Two 12 × 8 Frames.
+
+Combo 2 – ₹2,099:
+- Three 12 × 8 Frames.
+- Three 3-Page Calendars.
+
+Combo 3 – ₹849:
+- Two 12 × 8 Frames.
+- Ten Polaroid Photos.
+
+Combo 4 – ₹749:
+- One 12 × 18 Frame.
+- Twenty Polaroid Photos.
+
+Combo 5 – Price on Request:
+- Journey Book.
+- 12 × 8 Frame.
+
+Combo 6 – Price on Request:
+- 12 × 18 Frame.
+- Journey Book.
+
+All combos must support:
+- Product preview.
+- Customer photo upload.
+- Customization.
+- Optional upgrades.
+- Quantity.
+- Cart.
+- Checkout.
+- Admin price management.
+
+Do not silently recalculate or change the supplied package prices. Display the catalogue price and any optional upgrade separately. If the price and listed components appear inconsistent, flag the package for admin verification before publication.
+
+# 8. ONLINE PHOTO CUSTOMIZATION STUDIO
+
+Build a real interactive photo editor.
+
+**Upload**
+- JPG, JPEG, PNG and supported formats.
+- Drag and drop.
+- Multiple uploads.
+- Preview.
+- Replace and remove.
+- File-size validation.
+
+**Editing**
+- Crop.
+- Rotate.
+- Flip.
+- Resize.
+- Brightness.
+- Contrast.
+- Saturation.
+- Sharpness.
+- Zoom.
+- Undo and redo.
+
+**Filters**
+- Vintage.
+- Retro.
+- Black and White.
+- Warm.
+- Cool.
+- Cinematic.
+- Polaroid.
+- Aesthetic.
+- Classic.
+- Soft Pastel.
+
+**Frames**
+- Classic Polaroid.
+- White Border.
+- Black Border.
+- Vintage.
+- Retro.
+- Wedding.
+- Birthday.
+- Anniversary.
+- Minimalist.
+
+**Stickers**
+- Hearts.
+- Stars.
+- Flowers.
+- Butterflies.
+- Emojis.
+- Birthday.
+- Wedding.
+- Anniversary.
+- Festival decorations.
+
+**Text Editing**
+- Custom text.
+- Font selection.
+- Font size.
+- Text colour.
+- Text position.
+- Names.
+- Dates.
+- Captions.
+- Personal messages.
+
+**Photo Stamps**
+- Date stamp.
+- Location stamp.
+- Camera timestamp.
+- Vintage date stamp.
+- Custom logo stamp.
+- Personal signature.
+- Event name stamp.
+
+**Creative Templates**
+- Polaroid.
+- Photo strips.
+- Collages.
+- Scrapbooks.
+- Memory cards.
+- Birthday cards.
+- Wedding albums.
+- Anniversary albums.
+- Friendship albums.
+- Travel albums.
+- Couple albums.
+
+**Important editor behaviour:**
+
+Every editing option must actually change the photo preview. Do not create decorative buttons that do nothing.
+
+Allow:
+- Real-time preview.
+- Save design.
+- Reopen design.
+- Download preview.
+- Add customized photo to cart.
+- Submit print-ready design.
+
+# 9. ONLINE ALBUM DESIGNER
+
+Build a separate interactive album designing tool.
+
+Customers must be able to:
+- Select album category.
+- Select A4 or A3 size.
+- Select album type.
+- Select photo count.
+- Select page count.
+- Upload multiple photographs.
+- Drag and drop photos into layouts.
+- Rearrange photos.
+- Add captions.
+- Change backgrounds.
+- Select cover design.
+- Add decorative elements.
+- Preview individual pages.
+- Navigate between pages.
+- Save drafts.
+- Continue editing later.
+- Submit the album for printing.
+
+Ready-made themes:
+- Family.
+- Wedding.
+- Birthday.
+- Friendship.
+- College Memories.
+- Graduation.
+- Teacher Memories.
+- Travel.
+- Anniversary.
+- Department Memories.
+
+Show the final selected album configuration and pricing before checkout.
+
+# 10. AI PHOTO ENHANCEMENT
+
+Integrate Gemini-powered features wherever supported.
+
+Features:
+- AI photo enhancement.
+- Background removal.
+- Background replacement.
+- Portrait enhancement.
+- Image quality improvement.
+- Photo restoration where supported.
+- Creative photo suggestions.
+- AI captions.
+- Photo style recommendations.
+
+Use secure server-side Gemini integration.
+
+Show processing indicators, success messages and errors.
+
+Do not claim AI features are active unless valid API credentials and working integrations exist. Mark features requiring configuration clearly.
+
+# 11. SPECIAL MEMORY EXPERIENCES
+
+**A. Surprise Memory Box**
+
+Allow customers to create personalized gift boxes with:
+- Multiple photographs.
+- Polaroid prints.
+- Photo strips.
+- Custom messages.
+- Decorative stickers.
+- Memory cards.
+- Premium gift packaging.
+
+Show a complete preview before ordering.
+
+**B. Virtual Photo Frame Preview**
+
+Allow customers to:
+- Select frame designs.
+- Select frame colours.
+- Select photo sizes.
+- Insert their photograph.
+- Preview the final frame.
+- Save the design.
+- Add to cart.
+
+**C. Self-Service Photo Kiosk**
+
+Create a separate touch-friendly kiosk interface.
+
+Features:
+- Upload photographs.
+- Scan QR codes.
+- Select print sizes.
+- Add frames.
+- Add stamps.
+- Customize photos.
+- Preview.
+- Pay.
+- Generate order reference.
+- Collect prints from kiosk staff.
+
+# 12. EVENT PHOTOGRAPHY AND INSTANT PHOTO BOOTHS
+
+Create a dedicated event booking platform.
+
+Target events:
+- College culturals.
+- College symposiums.
+- School annual days.
+- Weddings.
+- Receptions.
+- Birthday parties.
+- Corporate events.
+- Exhibitions.
+- Music concerts.
+- Celebrity meet-and-greet events.
+- Festivals.
+- Private parties.
+- Public celebrations.
+
+Booking form:
+- Name.
+- Phone number.
+- Email.
+- Event category.
+- Event date.
+- Location.
+- Expected crowd.
+- Stall duration.
+- Photographer count.
+- Instant printing requirement.
+- Customization requirements.
+- Additional instructions.
+
+Packages:
+- Basic.
+- Standard.
+- Premium.
+- Custom.
+
+Admin must be able to create packages, edit pricing, assign photographers, approve or reject requests and manage event schedules.
+
+# 13. PHYSICAL PHOTOGRAPHY STALLS
+
+Create a page called FIND OUR STALLS.
+
+Supported locations:
+- Shopping malls.
+- Colleges.
+- Schools.
+- Exhibition centres.
+- Public events.
+- Festivals.
+- Concert venues.
+- Tourist destinations.
+- Shopping markets.
+
+Each stall must have:
+- Stall name.
+- Address.
+- Photos.
+- Map location.
+- Opening hours.
+- Available services.
+- Available products.
+- Current availability.
+- Contact details.
+- Pickup facility.
+
+Implement search by city and area, map integration and location filters.
+
+Allow admin to add, edit, deactivate and manage all stalls.
+
+Do not invent actual operational locations. Use clearly labelled sample entries until the admin supplies real locations.
+
+# 14. CAMPUS AND INSTITUTIONAL COLLABORATION
+
+Create a dedicated institutional partnership page.
+
+Target customers:
+- Colleges.
+- Schools.
+- Universities.
+- Departments.
+- Student associations.
+- Alumni associations.
+- Faculty teams.
+
+Services:
+- Department group photographs.
+- Class photographs.
+- Faculty portraits.
+- Graduation collections.
+- Campus Memory Books.
+- Student friendship albums.
+- Teacher appreciation collections.
+- Annual-day photography.
+- College event photo booths.
+
+Add:
+- Partnership enquiry form.
+- Institutional package information.
+- Custom proposals.
+- Contact request.
+- Campaign registration.
+
+Include the MBA Department Collaboration concept from the poster:
+
+- Marketing.
+- Customer Engagement.
+- Sales and Event Management.
+- Branding and Communication.
+- Entrepreneurship.
+
+# 15. EVENT QR PHOTO GALLERY
+
+Create a unique gallery for every event.
+
+Workflow:
+
+ADMIN CREATES EVENT → UPLOADS PHOTOS → GENERATES UNIQUE QR CODE → CUSTOMER SCANS QR → OPENS EVENT GALLERY → SELECTS PHOTOS → CUSTOMIZES → ORDERS PRINTS.
+
+Features:
+- Unique QR generation.
+- Secure gallery links.
+- Photo browsing.
+- Search where supported.
+- Download permissions.
+- Photo selection.
+- Customization.
+- Print ordering.
+- Privacy controls.
+- Consent management.
+- Gallery expiration settings.
+
+Do not make private event photos publicly accessible without permission.
+
+# 16. COMPLETE E-COMMERCE AND ORDERING
+
+Implement:
+- Product search.
+- Category navigation.
+- Sorting.
+- Filters.
+- Product details.
+- Wishlist.
+- Cart.
+- Quantity management.
+- Coupon codes.
+- Checkout.
+- Payment.
+- Order confirmation.
+- Order history.
+
+Customers must be able to order directly from:
+- Product pages.
+- Photo editor.
+- Album designer.
+- Relationship collections.
+- Campus campaign.
+- Event QR gallery.
+- Physical photo stalls.
+
+**Delivery options**
+
+A. HOME DELIVERY
+
+Deliver printed products to the customer address.
+
+B. FREE DELIVERY
+
+Support admin-configured free delivery promotions and minimum-order thresholds.
+
+C. STUDIO PICKUP
+
+Allow the customer to select a studio, date and time slot.
+
+D. EVENT STALL PICKUP
+
+Allow the customer to collect from the event stall where the order was placed.
+
+**Phone-based order collection:**
+
+Allow customers to use their registered mobile number and order reference to retrieve their order information and pickup details.
+
+At the collection counter:
+- Customer provides registered phone number or pickup code.
+- Staff searches the order.
+- Staff verifies the order reference.
+- Staff verifies collection eligibility.
+- Staff confirms handover.
+- System records collection date, time and staff member.
+- Customer receives a collection confirmation.
+
+Do not expose other customers' orders when searching by phone number. Require proper authentication or verification.
+
+# 17. ORDER TRACKING
+
+Order statuses:
+
+1. Order Placed.
+2. Payment Confirmed.
+3. Order Accepted.
+4. Photo Processing.
+5. Editing and Designing.
+6. Printing in Progress.
+7. Quality Check.
+8. Ready for Pickup.
+9. Shipped.
+10. Out for Delivery.
+11. Delivered.
+12. Collected.
+13. Cancelled.
+
+Display a visual tracking timeline in the customer dashboard.
+
+Allow authorized staff to update statuses.
+
+Show pickup reference, pickup address, date, time and delivery information.
+
+# 18. CUSTOMER ACCOUNT
+
+Implement secure:
+- Registration.
+- Login.
+- Logout.
+- Forgot password.
+- Password reset.
+- Email verification.
+- Google sign-in where configured.
+- Profile management.
+- Address management.
+- Saved designs.
+- Order history.
+- Booking history.
+- Wishlist.
+- Loyalty points.
+- Notifications.
+
+Customer dashboard sections:
+- My Profile.
+- My Orders.
+- My Bookings.
+- My Albums.
+- Saved Designs.
+- Wishlist.
+- Addresses.
+- Payment History.
+- Pickup Details.
+- Order Tracking.
+- Notifications.
+- Loyalty Points.
+- Support.
+
+# 19. ADMIN DASHBOARD
+
+Create a completely separate, protected admin login and dashboard.
+
+**Overview**
+- Total revenue.
+- Total orders.
+- Pending orders.
+- Completed orders.
+- Total customers.
+- Active bookings.
+- Total products.
+- Active stalls.
+- Pending pickups.
+- Campaign performance.
+
+**Management modules**
+
+1. Product Management.
+2. Album Management.
+3. Pricing Management.
+4. Combo Management.
+5. Order Management.
+6. Photo Editing Management.
+7. Printing Management.
+8. Pickup Management.
+9. Delivery Management.
+10. Customer Management.
+11. Event Management.
+12. Campus Campaign Management.
+13. Stall Management.
+14. QR Gallery Management.
+15. Staff Management.
+16. Marketing Management.
+17. Coupon Management.
+18. Payment Management.
+19. Reviews and Feedback.
+20. Reports and Analytics.
+
+Admin must be able to add, edit, delete, activate, deactivate and manage products, pricing, categories, albums, combos and promotions.
+
+Create daily, monthly and yearly sales charts.
+
+# 20. STAFF MANAGEMENT AND ROLE-BASED ACCESS
+
+Create the following roles:
+
+1. Super Admin.
+2. Admin.
+3. Studio Manager.
+4. Photography Staff.
+5. Event Manager.
+6. Stall Manager.
+7. Order Processing Staff.
+
+Permissions:
+
+- Super Admin: Full access.
+- Admin: Business administration.
+- Studio Manager: Studio and printing operations.
+- Photography Staff: Assigned photography jobs.
+- Event Manager: Event bookings and galleries.
+- Stall Manager: Assigned stall operations.
+- Order Processing Staff: Printing, quality checking and collection.
+
+Enforce permissions on the backend. Hiding frontend buttons is not sufficient security.
+
+# 21. COMPLETE PRODUCTION WORKFLOW
+
+Use the poster's business process:
+
+CONSULTATION → ORDER → EDIT & DESIGN → PRODUCTION → DELIVERY.
+
+Create a staff production dashboard.
+
+Staff must be able to:
+- View assigned orders.
+- Access authorized customer photographs.
+- Prepare designs.
+- Edit photos.
+- Upload print-ready files.
+- Update printing status.
+- Perform quality checks.
+- Prepare pickup packages.
+- Confirm customer collection.
+
+# 22. PAYMENT INTEGRATION
+
+Prepare Razorpay integration.
+
+Supported payment options:
+- UPI.
+- Debit cards.
+- Credit cards.
+- Net banking.
+- Supported wallets.
+
+Features:
+- Secure checkout.
+- Payment confirmation.
+- Payment history.
+- Transaction reference.
+- Failed payment handling.
+- Refund status.
+
+Use Razorpay test mode until valid credentials are configured.
+
+Payment verification must happen on the backend. Never trust a frontend success message.
+
+Do not create fake payment confirmations.
+
+# 23. NOTIFICATIONS
+
+Create in-app and email notification systems.
+
+Support integration points for SMS and WhatsApp using authorized providers and customer consent.
+
+Send notifications for:
+- Registration.
+- Email verification.
+- Order placed.
+- Payment successful.
+- Order accepted.
+- Photo editing started.
+- Printing started.
+- Quality check completed.
+- Ready for pickup.
+- Shipped.
+- Delivered.
+- Collected.
+- Event booking confirmation.
+- Booking updates.
+- Promotional offers.
+
+# 24. LOYALTY, REFERRAL AND MARKETING
+
+Implement:
+- Loyalty points.
+- Redeemable rewards.
+- Referral program.
+- Referral rewards.
+- Birthday offers.
+- Membership levels.
+- Exclusive customer offers.
+- Discount coupons.
+- Seasonal campaigns.
+- Campus Memory Week promotions.
+- College ambassador program.
+- Instagram marketing integration.
+- Email campaign integration.
+
+Admin must manage campaigns, coupon rules, referral rewards and loyalty points.
+
+Create a campaign analytics dashboard.
+
+# 25. BRAND TRUST AND BUSINESS BENEFITS
+
+Create a premium trust section inspired by the campaign poster.
+
+Include configurable promotional blocks:
+
+- Years of Legacy.
+- Digital Printing Excellence.
+- Quality Assurance.
+- Premium Finish.
+- Waterproof Prints.
+- Safe Packaging.
+- Quick Delivery.
+- Customer Satisfaction.
+
+Include the following promotional claims from the poster as editable campaign content:
+
+- 15 Years of Legacy.
+- Most Trusted Digital Printing Excellence Over a Decade – 2026.
+- Quick Delivery – 24 to 72 Hours.
+
+IMPORTANT: These are poster-provided promotional claims. Keep them unpublished or mark them for business-owner verification until their accuracy is confirmed. Do not present unverified awards, business history or delivery guarantees as independently verified facts.
+
+**Benefits for Students**
+- Celebrate relationships.
+- Create meaningful gifts.
+- Preserve college memories.
+- Build creativity and leadership.
+
+**Benefits for Faculty / Staff**
+- Preserve personal and professional memories.
+- Beautiful travel and family albums.
+- Retirement and achievement collections.
+- On-campus convenience and priority.
+
+**Benefits for Institutions**
+- Stronger campus engagement.
+- Experiential learning opportunities.
+- Industry collaboration value.
+- Enhanced campus branding.
+
+Create attractive icons, illustrations and dedicated sections for these benefits.
+
+# 26. DATABASE AND BACKEND
+
+Use a modern architecture compatible with Google AI Studio Build Mode.
+
+Preferred technology stack:
+- React.
+- TypeScript.
+- Tailwind CSS or modern CSS.
+- Node.js server-side functions.
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Gemini API.
+- Razorpay.
+- Google Maps.
+
+Create persistent database collections:
+
+users, products, categories, albums, combos, carts, orders, orderItems, payments, bookings, studios, stalls, events, eventPhotos, galleries, photoDesigns, albumDesigns, pickupSlots, notifications, coupons, loyaltyPoints, staff, campaigns, reviews, contactMessages, productionJobs and collectionRecords.
+
+Implement:
+- Proper database relationships.
+- Server-side validation.
+- Firestore security rules.
+- Secure file storage.
+- Protected routes.
+- Role-based authorization.
+- Persistent customer data.
+- Order management.
+- Audit records for important administrative operations.
+
+# 27. SECURITY AND PRIVACY
+
+Implement:
+- Secure authentication.
+- Server-side role permissions.
+- Protected admin routes.
+- File-type validation.
+- File-size restrictions.
+- Secure image uploads.
+- Payment verification.
+- API key protection.
+- Firestore security rules.
+- Customer photo privacy.
+- Consent management.
+- Secure QR galleries.
+- Customer photo deletion requests.
+- Data retention policies.
+
+Never expose passwords, Gemini API keys, Firebase admin credentials or payment secrets in frontend code.
+
+# 28. COMPLETE WEBSITE PAGE LIST
+
+Create all the following pages and connect them through working navigation.
+
+1. Home.
+2. About Mindful Memories.
+3. Our Story.
+4. Photo Studio.
+5. Photo Editor.
+6. Album Designer.
+7. Shop.
+8. Product Details.
+9. Album Collections.
+10. Relationship Collections.
+11. Campus Memory Week.
+12. Institutional Partnerships.
+13. Event Photography.
+14. Book a Photo Booth.
+15. Find Our Stalls.
+16. Event QR Gallery.
+17. Shopping Cart.
+18. Checkout.
+19. Customer Login.
+20. Customer Registration.
+21. Customer Dashboard.
+22. Order Tracking.
+23. Studio Pickup.
+24. Event Stall Pickup.
+25. Contact Us.
+26. FAQ.
+27. Privacy Policy.
+28. Terms and Conditions.
+29. Admin Login.
+30. Admin Dashboard.
+31. Staff Dashboard.
+32. Kiosk Interface.
+33. Pricing Catalogue.
+34. Surprise Memory Box.
+35. Campaign Management.
+
+# 29. TECHNICAL AND UI REQUIREMENTS
+
+- Fully responsive.
+- Modern React and TypeScript.
+- Reusable components.
+- Clean project structure.
+- Functional routing.
+- Firebase persistence.
+- Form validation.
+- Search and filters.
+- Loading indicators.
+- Error handling.
+- Empty states.
+- Secure authentication.
+- Working shopping cart.
+- Real photo editor interactions.
+- Real-time preview.
+- Responsive admin tables.
+- Analytics charts.
+- Image optimization.
+- Accessible interface.
+- Mobile-first design.
+
+Avoid dead links, non-functional buttons, fake transactions and static-only dashboards.
+
+# 30. DEVELOPMENT PRIORITIES
+
+Do not stop after generating the homepage.
+
+Develop in the following order:
+
+PHASE 1 – FOUNDATION
+- Brand design.
+- Navigation.
+- Homepage.
+- All main pages.
+- Responsive UI.
+- Reusable components.
+
+PHASE 2 – PRODUCTS AND PRICING
+- Complete catalogue.
+- Every album range.
+- Every product category.
+- All relationship combos.
+- Pricing management.
+- Admin editing.
+
+PHASE 3 – CUSTOMIZATION
+- Photo upload.
+- Interactive photo editor.
+- Frames.
+- Stamps.
+- Filters.
+- Stickers.
+- Album designer.
+- Live preview.
+
+PHASE 4 – CUSTOMER SYSTEM
+- Registration.
+- Login.
+- Customer dashboard.
+- Saved designs.
+- Wishlist.
+- Order history.
+
+PHASE 5 – E-COMMERCE
+- Product details.
+- Cart.
+- Checkout.
+- Coupons.
+- Razorpay test integration.
+- Order confirmation.
+
+PHASE 6 – FULFILMENT
+- Home delivery.
+- Free delivery eligibility.
+- Studio pickup.
+- Event stall pickup.
+- Phone-number-based order retrieval with verification.
+- Pickup references.
+- Staff collection confirmation.
+- Order tracking.
+
+PHASE 7 – BUSINESS OPERATIONS
+- Event booking.
+- Physical stall management.
+- Campus partnerships.
+- QR photo galleries.
+- Staff dashboard.
+- Admin dashboard.
+- Printing workflow.
+
+PHASE 8 – ADVANCED FEATURES
+- Gemini AI.
+- Notifications.
+- Loyalty.
+- Referrals.
+- Photo kiosk.
+- Analytics.
+- Marketing campaigns.
+
+# 31. END-TO-END TESTING
+
+Test the complete customer journey:
+
+REGISTER → LOGIN → UPLOAD PHOTO → CUSTOMIZE PHOTO → SELECT PRODUCT → ADD TO CART → CHECKOUT → CHOOSE DELIVERY OR PICKUP → PAYMENT → ORDER CONFIRMATION → PHOTO PROCESSING → PRINTING → QUALITY CHECK → READY FOR PICKUP OR DELIVERY → CUSTOMER COLLECTION → ORDER COMPLETED.
+
+Test the complete admin journey:
+
+ADMIN LOGIN → VIEW ORDER → VERIFY PAYMENT → ACCESS CUSTOMER DESIGN → ASSIGN STAFF → PROCESS PHOTO → UPDATE PRINTING STATUS → QUALITY CHECK → MARK READY → VERIFY CUSTOMER PICKUP → CONFIRM COLLECTION.
+
+Also test:
+- Mobile responsiveness.
+- Photo uploads.
+- Album saving.
+- Price calculations.
+- Combo upgrades.
+- Coupon calculations.
+- Payment failures.
+- Authentication.
+- Role permissions.
+- QR gallery privacy.
+- Stall management.
+- Database persistence.
+
+Fix TypeScript errors, broken routes, runtime issues and non-functional buttons.
+
+# 32. FINAL NON-NEGOTIABLE INSTRUCTIONS
+
+1. Build the complete MINDFUL MEMORIES platform, not just a demo.
+2. Combine every feature from both photography website concepts.
+3. Use the uploaded poster for campaign design and business messaging.
+4. Use all 11 pages of the supplied pricing catalogue as the source for catalogue data.
+5. Preserve all supplied prices, photo counts, sizes, product names and combos.
+6. Do not omit any relationship collection.
+7. Do not invent real stall locations, awards, credentials or business history.
+8. Make product pricing editable through the admin dashboard.
+9. Build genuinely working photo editing and album designing interactions.
+10. Implement secure customer authentication and role-based staff access.
+11. Implement both online delivery and physical order collection.
+12. Implement mobile-number-based order retrieval with proper customer verification.
+13. Build real backend persistence.
+14. Never fake payment, authentication, AI processing or delivery tracking.
+15. Clearly identify every feature requiring external API credentials.
+16. Do not leave important buttons or pages unfinished.
+17. Prioritize a polished, premium, professional user experience.
+
+**FINAL PRODUCT VISION**
+
+MINDFUL MEMORIES must become a complete digital photography business ecosystem where customers can discover collections, upload photographs, customize memories, design albums, purchase personalized gifts, book instant photo booths, scan event QR codes, order online, receive home delivery or collect their orders from physical photography studios and event stalls.
+
+The business owner must be able to manage the entire operation through a secure admin dashboard.
+
+The final application should feel like a premium international photography brand combined with a professional e-commerce platform and a complete campus photography business management system.
+
+Build it with a consistent visual identity, reliable functionality, scalable architecture and an exceptional customer experience.
